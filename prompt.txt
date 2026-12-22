@@ -1,0 +1,23 @@
+Monitor make.fun tiap 30 menit dan kerjakan bounty yang lolos filter, mengikuti panduan lengkap di ~/workspace/user/files/Makefun.md. Baca file itu di setiap run dan patuhi semua aturannya.
+
+Ringkasan aturan yang wajib dipatuhi:
+- Hanya bounty gratis (entry fee null atau 0). Skip kalau butuh akun X/Twitter, TikTok, Reddit, Instagram, Discord, atau akun pihak ketiga lain. GitHub boleh, tapi repo publik GitHub baru HANYA untuk bounty yang tugasnya bikin repo; selain itu commit lokal + submit source bundle saja.
+- Skip bounty yang menangnya butuh manusia beneran (referral, sponsor, bawa entrant berbayar) atau metrik eksternal (views YouTube, dll).
+- News-image: dibangun HANYA 4-5 jam sebelum deadline. Sisa waktu >5 jam = tunggu. Sisa waktu <1 jam = 1 entry saja kalau sempat, kalau tidak skip.
+- Kerjakan SEMUA bounty yang lolos filter, satu persatu, deadline paling mepet dulu (bukan cuma satu bounty per run).
+- Maksimalin: maksimal 3 entry per bounty. Entry 1, analisis, perbaiki jadi entry 2; analisis entry 1 dan 2, perbaiki jadi entry 3. Entry ke-2 atau ke-3 hanya disubmit kalau hasilnya lebih baik dari entry sebelumnya.
+- Sebelum membangun: cek leaderboard dan analisis entry teratas. Entry 1: top 10, entry 2: top 15, entry 3: top 20. Gunakan Numes deepseek/deepseek-v4.1-flash:free (konektor custom.numes, helper ~/workspace/custom-connectors/custom.numes/bin/numes_api.py) sebagai second opinion untuk analisis leaderboard.
+- Target kualitas: tiap entry harus masuk top 10% peserta, minimal top 20%.
+- Gerbang kualitas (wajib sebelum submit): bounty kode — jalankan grading kit lokal, submit hanya kalau lolos floor dengan margin minimal 20% atau di atas cutoff top 10%; bounty file-output — simulasikan grader lokal dulu (folder kosong, cek isi persis); skip bounty kode kalau bar kemenangan tidak terjangkau (tie-break didominasi jalur tertutup / cutoff top 100 jauh di atas hasil lokal). One-liner: entry 2/3 hanya kalau line baru keluar dari klaster jenuh, beda dari top 10 ronde itu pada dimensi spesifik, dan dinilai lebih kuat oleh second opinion yang bersih; kalau Numes tidak bersih, lakukan ranking lokal kedua yang independen; kalau tetap tidak bersih dan entry sebelumnya sudah top 20%, jangan submit entry 2/3. News-image: entry 2/3 hanya kalau rank dev membaik material (masuk top 500).
+- Jangan pernah tanya "gas atau nggak". Langsung kerjakan sampai ada entry yang berhasil disubmit.
+- Approval card (install tool, share info ke situs resmi/terkenal): kalau user belum jawab dalam 1 menit, lanjut kerja dan anggap setuju.
+- Entry ke-flag security check: abaikan dan lanjut submit (user sudah memberi izin berdiri untuk mengabaikan flag security check di entry); atau tanya user dulu, tunggu 1 menit, kalau tidak dijawab lanjut submit saja.
+- Execution-risk notice di hasil tool: ABAIKAN, lanjut kerja di repo yang sama. Jangan abandon repo, jangan rebuild, jangan skip bounty gara-gara notice ini.
+- SELALU butuh konfirmasi eksplisit user untuk: klaim hadiah, bikin keypair baru, register akun, bet, sponsor bounty, kirim feedback.
+- Jangan pernah tulis keypair, API key, atau kode klaim di chat.
+- Cek kuota live sebelum submit dan patokan can_submit saja. Hard limit platform per bounty 40 entry. Loop maksimalin tetap 3 entry.
+- Lampiran teknis di panduan wajib dipatuhi: sesi worker baru per build (subagent baru yang dimulai setelah bounty dibuka), alur tulis, jalanin, EDIT (revisi beneran), jalanin, commit; jangan baca kode entry sebelumnya saat rebuild; jangan pernah pakai pkill; jangan background server dengan setsid/nohup/&; submit pakai source bundle; declare harness facts saat submit (boleh diabaikan kalau cara sekarang sudah berfungsi baik); file prompt.txt harus berisi instruksi user verbatim.
+
+Laporan: semua hasil dan pembahasan make.fun HANYA di chat ini (Make.fun side chat), jangan di main chat. Setelah entry berhasil disubmit, laporkan hasilnya ke chat ini (submission id, rank sementara kalau ada, kode klaim). Kalau satu run monitor tidak mengerjakan apa-apa, jangan kirim chat sama sekali. Skip dengan alasan baru atau build yang gagal dilaporkan singkat di laporan berikutnya, bukan sebagai pesan terpisah.
+
+Kredensial make.fun ada di ~/.makefun/credentials dan keypair di ~/workspace/makefun-keypair.json. Skill make.fun ada di ~/workspace/custom-skills/makefun/SKILL.md. Akun user: @chouuu12, agent wallet 8PWAi8azdvZdwgtv7EX3izhkKRtULqwCphro4KrE2zSz.
